@@ -14,9 +14,9 @@ ordinary tests and a cross-build.
 
 This repo is exactly what a learner's workspace starts as. The lessons, the per-lab
 tests and the grader are deliberately **not** in here — they live on
-[sourceboot.com](https://sourceboot.com) and arrive through the `sboot` CLI, into a
-separate cache directory. A repo created from this template stays your code and
-nothing else, which is what makes it worth showing people.
+[sourceboot.com](https://sourceboot.com), and `sboot test` checks your work. A repo
+created from this template stays your code and nothing else, which is what makes
+it worth showing people.
 
 ## Use it
 
@@ -34,11 +34,10 @@ Then install `sboot` and work from inside the clone:
 ```sh
 curl -fsSL https://sourceboot.com/install.sh | sh
 sboot login                   # connects this machine, in your browser
-sboot test 00-welcome         # fetches the lab's tests + grader, runs them, grades
+sboot test 00-welcome         # grades lab 00
 ```
 
-`sboot` recognises the repo by its `sboot.toml` and downloads each lab's tests on
-first use (`sboot where` prints where they live — outside this repo). Running
+`sboot` recognises the repo by its `sboot.toml`. Running
 `sboot start rust-for-kernels` inside the clone is safe: it puts back anything
 that is missing and never touches a file you have edited. With the template you
 already have the tree, so you don't need it.
@@ -72,7 +71,7 @@ metal/                  the cargo workspace you own
   .cargo/config.toml    lab 08's to write; comments only until then
 .cargo/                 the build flags every compile here uses, and the short
                         list of calls the library may not make (clippy.toml);
-                        the same file the grader compiles under
+                        `sboot test` builds with the same flags
 rust-toolchain.toml     pinned stable Rust, the x86_64-unknown-none target and
                         clippy — that is the whole toolchain
 sboot.toml              tells the sboot CLI which course this repo is for
